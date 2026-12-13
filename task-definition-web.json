@@ -2,47 +2,30 @@
   "family": "the-swagger-web",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "arn:aws:iam::559050236729:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::559050236729:role/ecsTaskRole",
+  "executionRoleArn": "arn:aws:iam::244695747982:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::244695747982:role/My-ECS-Task-Role",
   "containerDefinitions": [
     {
       "name": "the-swagger-web",
-      "image": "559050236729.dkr.ecr.us-east-1.amazonaws.com/the-swagger-web:latest",
+      "image": "244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/the-swagger-web:latest",
       "essential": true,
-      "portMappings": [
-        {
-          "containerPort": 4000,
-          "protocol": "tcp"
-        }
-      ],
+      "portMappings": [{ "containerPort": 4000, "protocol": "tcp" }],
       "environment": [
         { "name": "NODE_ENV", "value": "production" },
         { "name": "PORT", "value": "4000" },
         { "name": "HOSTNAME", "value": "0.0.0.0" },
-        {
-          "name": "NEXT_PUBLIC_API_URL",
-          "value": "http://YOUR_ALB_DNS/api/v1"
-        }
+        { "name": "NEXT_PUBLIC_API_URL", "value": "http://my-app-lb-186360807.ap-southeast-2.elb.amazonaws.com/api/v1" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/the-swagger-web",
-          "awslogs-region": "us-east-1",
+          "awslogs-region": "ap-southeast-2",
           "awslogs-stream-prefix": "ecs"
         }
-      },
-      "healthCheck": {
-        "command": [
-          "CMD-SHELL",
-          "wget -qO- http://localhost:4000 || exit 1"
-        ],
-        "interval": 30,
-        "timeout": 5,
-        "retries": 3,
-        "startPeriod": 60
       }
     }
   ]
