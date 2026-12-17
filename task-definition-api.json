@@ -9,7 +9,7 @@
   "taskRoleArn": "arn:aws:iam::244695747982:role/ECS-role-0039b607",
   "containerDefinitions": [
     {
-      "name": "the-swagger-api",
+      "name": "SwaggerContainer",
       "image": "244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/the-swagger-api:latest",
       "essential": true,
       "portMappings": [{ "containerPort": 4200, "protocol": "tcp" }],
