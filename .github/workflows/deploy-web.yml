@@ -11,8 +11,8 @@ on:
 env:
   AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: the-swagger-web
-  ECS_CLUSTER: Mycluster01
-  ECS_SERVICE: the-swagger-web-service-pint1pe3
+  ECS_CLUSTER: the-swagger-cluster
+  ECS_SERVICE: the-swagger-web-service
   CONTAINER_NAME: the-swagger-web
 jobs:
   deploy:
