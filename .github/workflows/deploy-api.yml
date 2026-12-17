@@ -1,6 +1,7 @@
 name: Deploy Swagger API to ECS
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -9,6 +10,7 @@ on:
       - 'Dockerfile.api'
       - 'docker-entrypoint.sh'
       - '.github/workflows/deploy-api.yml'
+
 env:
   AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: the-swagger-api
@@ -40,16 +42,13 @@ jobs:
       - name: Build, tag, and push API image to ECR
         id: build-image
         env:
-         ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         run: |
           IMAGE=$ECR_REGISTRY/$ECR_REPOSITORY:latest
-          docker build \
-           -f Dockerfile.api \
-           -t $IMAGE \
-           .
+          docker build -f Dockerfile.api -t $IMAGE .
           docker push $IMAGE
           echo "image=$IMAGE" >> $GITHUB_OUTPUT
-    
+
       - name: Download current ECS task definition
         run: |
           aws ecs describe-task-definition \
@@ -66,7 +65,7 @@ jobs:
           image: ${{ steps.build-image.outputs.image }}
 
       - name: Deploy to ECS
-        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
         with:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
           service: ${{ env.ECS_SERVICE }}
