@@ -4,9 +4,9 @@
   "requiresCompatibilities": ["FARGATE"],
   "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
   "cpu": "512",
-  "memory": "1024",
+  "memory": "2048",
   "executionRoleArn": "arn:aws:iam::244695747982:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::244695747982:role/My-ECS-Task-Role",
+  "taskRoleArn": "arn:aws:iam::244695747982:role/ECS-role-0039b607",
   "containerDefinitions": [
     {
       "name": "the-swagger-api",
