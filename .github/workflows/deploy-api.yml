@@ -12,9 +12,9 @@ on:
 env:
   AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: the-swagger-api
-  ECS_CLUSTER: Mycluster01
-  ECS_SERVICE: the-swagger-api-service-wfv49m26
-  CONTAINER_NAME: the-swagger-api
+  ECS_CLUSTER: the-swagger-cluster
+  ECS_SERVICE: the-swagger-api-service
+  CONTAINER_NAME: SwaggerContainer
 
 jobs:
   deploy:
