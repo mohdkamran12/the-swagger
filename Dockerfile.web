@@ -13,7 +13,8 @@ RUN npm install -g pnpm@latest --quiet
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/.npmrc ./.npmrc
 COPY . .
-ENV API_BASE_URL=http://the-swagger-api:4200
+ARG API_BASE_URL
+ENV API_BASE_URL=$API_BASE_URL
 RUN pnpm --filter @the-swagger/web install --frozen-lockfile
 RUN pnpm --filter @the-swagger/shared build 2>/dev/null || true
 RUN pnpm --filter @the-swagger/web build
@@ -24,7 +25,8 @@ RUN apk add --no-cache wget
 ENV NODE_ENV=production
 ENV PORT=4000
 ENV HOSTNAME=0.0.0.0
-ENV API_BASE_URL=http://the-swagger-api:4200
+ARG API_BASE_URL
+ENV API_BASE_URL=$API_BASE_URL
 RUN addgroup --system --gid 1001 nodejs \
  && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/apps/web/.next/standalone ./
@@ -34,5 +36,5 @@ RUN chown -R nextjs:nodejs /app
 USER nextjs
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-  CMD wget -qO- http://localhost:4000 || exit 1
+  CMD wget -qO- http://127.0.0.1:4000/login || exit 1
 CMD ["node", "apps/web/server.js"]
