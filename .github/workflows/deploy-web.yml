@@ -38,10 +38,18 @@ jobs:
         id: build-image
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
         run: |
-          IMAGE=$ECR_REGISTRY/$ECR_REPOSITORY:latest
-          docker build -f Dockerfile.web -t $IMAGE .
+          if [ -z "$API_BASE_URL" ]; then
+            echo "API_BASE_URL variable is not set"; exit 1
+          fi
+          IMAGE=$ECR_REGISTRY/$ECR_REPOSITORY:${{ github.sha }}
+          docker build -f Dockerfile.web \
+            --build-arg API_BASE_URL="$API_BASE_URL" \
+            -t $IMAGE \
+            -t $ECR_REGISTRY/$ECR_REPOSITORY:latest .
           docker push $IMAGE
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
           echo "image=$IMAGE" >> $GITHUB_OUTPUT
 
       - name: Download current ECS task definition
@@ -65,7 +73,7 @@ jobs:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
           service: ${{ env.ECS_SERVICE }}
           cluster: ${{ env.ECS_CLUSTER }}
-          wait-for-service-stability: false
+          wait-for-service-stability: true
 
       - name: Deployment summary
         run: |
